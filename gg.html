@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sura Ishema | Ubwishingizi bw'Izabukuru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #064e3b; /* Icyatsi cy'ubukire */
+            --gold: #d4af37;    /* Izahabu y'agaciro */
+            --dark: #0a0a0a;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes imageReveal {
+            from { clip-path: inset(0 100% 0 0); }
+            to { clip-path: inset(0 0 0 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- Header --- */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at top right, #064e3b44, transparent),
+                        linear-gradient(to right, #0a0a0ad7, #0a0a0a44);
+            position: relative;
+        }
+
+        nav {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            padding: 30px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- Hero Content --- */
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin-bottom: 40px;
+            color: #ccc;
+            line-height: 1.8;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 35%;
+            height: 89%;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: imageReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 18px 40px;
+            background: var(--gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 2px;
+            display: inline-block;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* --- Section Serivisi --- */
+        .services {
+            padding: 120px 10%;
+            background: #0d0d0d;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 50px 35px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--gold);
+            background: rgba(6, 78, 59, 0.1);
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- Motivation Section --- */
+        .motivation {
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: var(--dark);
+        }
+
+        .mot-img {
+            flex: 1;
+            position: relative;
+        }
+
+        .mot-img img {
+            width: 100%;
+            border: 1px solid var(--gold);
+            padding: 15px;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .mot-text {
+            flex: 1;
+        }
+
+        .mot-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .mot-text p {
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--gold);
+            border-left: 3px solid var(--gold);
+            padding-left: 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 10%;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .hero-image { display: none; }
+            header { background: var(--primary); }
+            .motivation { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Sura Ishema</div>
+        <div style="color: var(--gold); font-weight: bold; letter-spacing: 2px;">INTORE MU GUTEGANYA</div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>Saza Ishema, <br><span>Uryoherwa n'Umurage.</span></h1>
+            <p>Iyo uteye intambwe yo kwiteganyiriza uyu munsi, uba wiyubakiye amarembo y'izabukuru izira umuze, agaciro n'ituze ryo mu mutima.</p>
+            <a href="#serivisi" class="btn">Teganya ubu</a>
+        </div>
+        <div class="hero-image">
+           
+        </div>
+    </header>
+
+    <section class="services" id="serivisi">
+        <div class="card">
+            <h3>Ikiruhuko cy'Icyubahiro</h3>
+            <p>Komeza uhabwe umushahara uhoraho bitume ushaka kwitabira ibirori n'ibiganiro nka wa wundi ukiri mu kazi k'ingufu.</p>
+        </div>
+        <div class="card">
+            <h3>Umutaka w'Ubuzima</h3>
+            <p>Indwara z'izabukuru ntizigukure umutima. Twishingira ubuvuzi bwawe mu bitaro bikomeye kugira ngo ukomeze ubeho utuje.</p>
+        </div>
+        <div class="card">
+            <h3>Izina Ridapfa</h3>
+            <p>Guteganyiriza abagukomokaho nibyo bihesha izina ryawe guhora ryibukwa mu nzu y'abantu ubasigiye amashirakinyoma.</p>
+        </div>
+    </section>
+
+    <section class="motivation">
+        <div class="mot-img">
+            <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070&auto=format&fit=crop" alt="Ishema">
+        </div>
+        <div class="mot-text">
+            <h2>Urugo rurimo umubyeyi witeganyirije...</h2>
+            <p>"Ni urugo rurangwa n'umugisha, aho abuzukuru basanga inama n'ishema, batasanga imvune n'imibabaro."</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Sura Ishema</div>
+        <p style="opacity: 0.5;">Kigali, Rwanda | Ubwishingizi Buherekeza Agaciro Kawe</p>
+        <p style="margin-top: 20px; color: var(--gold);">&copy; 2026 Sura Ishema. Byakozwe ku bw'Abanyarwanda.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banki-Insure | Umutekano w'Ejo Hazaza</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS & ANIMATIONS SECTION */
+        :root {
+            --primary: #0046ad; /* Ibara rya Banki - Blue */
+            --secondary: #27ae60; /* Ibara ry'Ubwishingizi - Green */
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span { color: var(--secondary); }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 70, 173, 0.7), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1563906267088-b029e7101114?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Buttons & Transitions */
+        .btn {
+            padding: 15px 35px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);
+            background: #219150;
+        }
+
+        /* Services Cards */
+        .services {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+        }
+
+        .card i {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav ul { display: none; } /* Kuri mobile nav irahishwa */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Banki<span>Insure</span></div>
+        <ul>
+            <li><a href="#home">Ahabanza</a></li>
+            <li><a href="#services">Serivisi</a></li>
+            <li><a href="#contact">Tuvugishe</a></li>
+        </ul>
+        <a href="#contact" class="btn" style="padding: 10px 20px; font-size: 14px;">Fungura Konti</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Umutekano w'Ibyo Watereye Icyuya</h1>
+            <p>Twunze ubumwe na Banki yawe kugira ngo tuguhe serivisi z'ubwishingizi zihuse, zidahenze, kandi zizewe 100%. Rinda umuryango wawe uyu munsi.</p>
+            <div class="btns">
+                <a href="#services" class="btn">Reba Serivisi</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Serivisi Twishimira Kuguha</h2>
+            <p>Hitamo uburyo bukwaniye bwo kurinda ejo hawe hazaza.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <span style="font-size: 50px;">🛡️</span>
+                <h3>Ubwishingizi bw'Inzu</h3>
+                <p>Kuryama ugasinzira uzi ko urugo rwawe rurinzwe n'izina rikomeye mu bukungu.</p>
+            </div>
+
+            <div class="card">
+                <span style="font-size: 50px;">📈</span>
+                <h3>Ubwishingizi bw'Ubuzima</h3>
+                <p>Kwirinda biruta kwivuza, ariko iyo bibaye ngombwa, tuguha ubuvuzi bwiza cyane.</p>
+            </div>
+
+            <div class="card">
+                <span style="font-size: 50px;">🏎️</span>
+                <h3>Ibinyabiziga</h3>
+                <p>Haba mu mujyi cyangwa mu cyaro, imodoka yawe igomba kugenda ifite icyizere cyuzuye.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--primary); color: white; padding: 80px 8%; text-align: center;">
+        <h2>Waba ufite Ikibazo?</h2>
+        <p style="margin: 20px 0;">Abajyanama bacu barahari amasaha 24/7 kugira ngo bagufashe.</p>
+        <a href="tel:+250000000" class="btn" style="background: white; color: var(--primary);">Duhamagare ubu</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Banki-Insure. Uburenganzira bwose ni ubwacu.</p>
+        <p style="font-size: 12px; margin-top: 10px; opacity: 0.6;">Umutekano wawe niyo ntego yacu.</p>
+    </footer>
+
+</body>
+</html>
